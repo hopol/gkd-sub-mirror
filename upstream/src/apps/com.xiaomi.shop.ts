@@ -8,13 +8,13 @@ export default defineGkdApp({
       key: 1,
       name: '全屏广告-弹窗广告',
       desc: '点击关闭',
-      matchTime: 10000,
-      actionMaximum: 1,
-      resetMatch: 'app',
       rules: [
         {
           key: 0,
           fastQuery: true,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
           activityIds: [
             'com.xiaomi.shop2.activity.MainActivity',
             '.plugin.homepage.utils.AdDialog',
@@ -29,10 +29,29 @@ export default defineGkdApp({
         {
           key: 1,
           fastQuery: true,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
           activityIds: 'com.xiaomi.shop2.activity.MainActivity',
           matches:
             '@ImageView[clickable=true][childCount=0][visibleToUser=true] <2 FrameLayout[childCount=2] < [id="android:id/content"]',
           snapshotUrls: 'https://i.gkd.li/i/22550140',
+        },
+        {
+          key: 2,
+          fastQuery: true,
+          activityIds: 'com.xiaomi.miot.store.mirn.RNMainActivity',
+          matches:
+            '@ImageView[childCount=0][visibleToUser=true] - ViewGroup > [text="恭喜您获得"]',
+          snapshotUrls: 'https://i.gkd.li/i/36286431',
+        },
+        {
+          key: 3,
+          fastQuery: true,
+          activityIds: 'com.xiaomi.shop2.activity.MainActivity',
+          matches:
+            'ViewGroup[clickable=true][childCount=0] + ViewGroup + ImageView[childCount=0][visibleToUser=true] + @ImageView[childCount=0][visibleToUser=true][width<180 && height<180] <4 ViewGroup[childCount=4] < ViewGroup < FrameLayout < FrameLayout < FrameLayout < [vid="layout_root"]',
+          snapshotUrls: 'https://i.gkd.li/i/36384542',
         },
       ],
     },
