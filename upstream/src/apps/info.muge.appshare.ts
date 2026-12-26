@@ -15,13 +15,15 @@ export default defineGkdApp({
       priorityTime: 10000,
       rules: [
         {
-          key: 0,
+          key: 0, //全局开屏-选择器4️⃣
           matches:
-            '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭"][visibleToUser=true]',
+            '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text*="落地页" || text*="三方APP"][visibleToUser=true]',
           snapshotUrls: [
             'https://i.gkd.li/i/13842826',
             'https://i.gkd.li/i/13939089',
             'https://i.gkd.li/i/14260635',
+            'https://i.gkd.li/i/36844508',
+            'https://i.gkd.li/i/36844510',
           ],
         },
         {
@@ -94,39 +96,49 @@ export default defineGkdApp({
     {
       key: 2,
       name: '功能类-自动签到',
+      desc: '①点击[签到] ②点击[我知道了]',
+      fastQuery: true,
       rules: [
         {
           key: 0,
-          fastQuery: true,
           activityIds: '.view.main.MainActivity',
           matches: '[text="签到"][vid="tvSign"]',
           snapshotUrls: 'https://i.gkd.li/i/13931265',
-          excludeSnapshotUrls: 'https://i.gkd.li/i/22319703', // 避免点击首页签到按钮
+          excludeSnapshotUrls: 'https://i.gkd.li/i/22319703', // 排除首页的 [text="签到"][vid=null] 按钮
         },
         {
           key: 1,
           activityIds: '.MainActivity',
-          matches: '[desc="头像"] +3 @View[clickable=true] > [text="签到"]',
-          snapshotUrls: 'https://i.gkd.li/i/24376300',
-          excludeSnapshotUrls: [
-            'https://i.gkd.li/i/22319703',
-            'https://i.gkd.li/i/24563260',
+          matches:
+            '@[clickable=true][width>height] > [clickable=false][text="签到"]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/24376300',
+            'https://i.gkd.li/i/36766669',
+          ],
+          excludeSnapshotUrls: 'https://i.gkd.li/i/24563260', //用 [width>height] 排除
+        },
+
+        // 第二段
+        {
+          key: 20,
+          preKeys: [0],
+          activityIds: '.view.main.MainActivity',
+          matches:
+            '[vid="tvClose"][text="我知道了" || text="确定"][clickable=true][visibleToUser=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/13931279', //确定
+            'https://i.gkd.li/i/20259829', //我知道了
+            'https://i.gkd.li/i/25125005', //我知道了
           ],
         },
         {
-          preKeys: [0, 1],
-          fastQuery: true,
-          activityIds: ['.view.main.MainActivity', '.MainActivity'],
-          anyMatches: [
-            '[text="确定"]',
-            '@[clickable=true] > [childCount=0][text="我知道了"]',
-            '[vid="tvClose"][text="我知道了"][clickable=true][visibleToUser=true]',
-          ],
+          key: 21,
+          preKeys: [1],
+          activityIds: '.MainActivity',
+          matches: '@[clickable=true] > [childCount=0][text="我知道了"]',
           snapshotUrls: [
-            'https://i.gkd.li/i/13931279',
-            'https://i.gkd.li/i/20259829',
             'https://i.gkd.li/i/24376307',
-            'https://i.gkd.li/i/25125005',
+            'https://i.gkd.li/i/36766675',
           ],
         },
       ],
